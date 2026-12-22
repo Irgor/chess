@@ -1,27 +1,45 @@
 # Chess
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.0.0.
+Chess in the browser against a bot. You play with the white pieces.
 
-## Development server
+**[Play it here](https://chess-irgor.vercel.app)**
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+The bot runs on a free server that sleeps, so its first move can take a minute or more.
 
-## Code scaffolding
+## Why
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+I wanted to write the rules of chess myself and not use a library for the board. Every piece is a class that knows how it moves, and the game class puts it all together.
 
-## Build
+The bot is not mine: it uses [js-chess-engine](https://www.npmjs.com/package/js-chess-engine), behind [a small API](https://github.com/Irgor/chess-api).
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## What it has
 
-## Running unit tests
+- Moves and captures for all the pieces
+- Castling
+- Pawn promotion
+- Check and checkmate
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+To find a checkmate, the game copies the board and tries every move of the player in check. If none of them saves the king, it is over.
 
-## Running end-to-end tests
+## What is missing
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+- It lets you make a move that leaves your own king in check
+- En passant
+- Stalemate and draws
 
-## Further help
+## Stack
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Angular 16 and TypeScript.
+
+## Run it
+
+```bash
+npm install
+npm start
+```
+
+Open `http://localhost:4200`.
+
+---
+
+Built by [Igor Nascimento](https://github.com/Irgor)
